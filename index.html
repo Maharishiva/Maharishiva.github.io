@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fred Kurdov - CV</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 6mm 15mm; }
+:root { --ink: #111; --muted: #6a6a6a; --rule: #d9d9d9; }
+* { box-sizing: border-box; }
+body { font-family: "Charter", "Iowan Old Style", Georgia, serif; font-size: 10.1pt; line-height: 1.41; color: var(--ink); margin: 0; font-variant-numeric: lining-nums; }
+a { color: inherit; text-decoration: none; }
+
+h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.2px; line-height: 1; margin: 0 0 6px 0; }
+.headline { font-size: 11pt; margin-bottom: 4px; }
+.contact { font-size: 9pt; color: var(--muted); }
+.contact span { white-space: nowrap; }
+.contact span + span::before { content: "\00a0\00b7\00a0"; }
+a { border-bottom: 0.8px solid #e8833a; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.photo { width: 21mm; height: 21mm; border-radius: 50%; object-fit: cover; object-position: 50% 40%; flex: none; }
+
+.summary { margin: 13px 0 0 0; }
+
+h2 { font-size: 8.2pt; font-weight: 400; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); border-bottom: 0.6px solid var(--rule); padding-bottom: 3px; margin: 16px 0 8px 0; }
+
+.employer { display: flex; justify-content: space-between; align-items: baseline; }
+.employer .name { font-weight: 700; font-size: 10.8pt; }
+.employer .what { color: var(--muted); font-style: italic; }
+.role { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; break-after: avoid; }
+.role .t { font-style: italic; }
+.when { color: var(--muted); font-size: 9.3pt; white-space: nowrap; padding-left: 14px; }
+
+ul { list-style: none; margin: 3px 0 0 0; padding: 0; }
+li { padding-left: 13px; text-indent: -13px; margin-bottom: 3px; }
+li::before { content: "\2022"; color: #777; display: inline-block; width: 13px; text-indent: 0; }
+
+.line { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+.line .t { padding-right: 14px; }
+b { font-weight: 700; }
+
+.pdf { display: none; }
+@media screen {
+  body { zoom: 1.2; max-width: 180mm; margin: 0 auto; padding: 12mm 5mm 16mm 5mm; }
+  .pdf { display: block; float: right; font-size: 9pt; color: var(--muted); }
+}
+@media screen and (max-width: 760px) {
+  body { zoom: 1; font-size: 11pt; }
+  .contact span { white-space: normal; }
+  .employer, .role, .line { flex-wrap: wrap; }
+  .when { padding-left: 0; }
+}
+</style>
+</head>
+<body>
+<a class="pdf" href="fred_kurdov_cv.pdf">PDF</a><h1>Fred Kurdov</h1><div class="headline">Machine learning team lead: world models and reinforcement learning for real robots</div><div class="contact"><span>Belgrade, open to relocation</span><span><a href="https://github.com/Maharishiva">github.com/Maharishiva</a></span><span><a href="https://www.linkedin.com/in/fedor-kurdov">LinkedIn</a></span></div>
+<p class="summary">I lead world-model and end-to-end RL work for Yandex's sidewalk delivery robots. I built RL training for the robot's planner from scratch and deployed it to the whole fleet of 1,000+ robots. Now I lead the world-model and end-to-end team; its policy, trained with RL in the world model's imagination, drives a real robot from raw cameras and lidar.</p>
+<h2>Experience</h2>
+<div class="employer"><span class="name">Yandex Self-Driving Group</span><span class="what">autonomous sidewalk delivery robots</span></div>
+<div class="role"><span class="t">Team Lead, World Models and End-to-End RL</span><span class="when">Jan 2026 - now</span></div>
+<ul>
+<li>Started the world-model direction and set its roadmap: pretrain a world model, then train the driving policy with RL in imagination. The team's policy drives a real robot with no perception stack, HD map or hand-written planner.</li>
+<li>Designed the architecture: a Dreamer 4-style video tokenizer and action-conditioned world model with reward, value and policy heads; the 1.6B-parameter model generates four cameras and lidar faster than real time.</li>
+<li>Led the team that built the data and training stack: tens of thousands of hours of driving video, near-linear multi-node GPU scaling, a 4x faster training step. With the team, cut on-robot inference of the 1.6B model 14x, to 146 ms per step on Jetson Orin.</li>
+<li>Lead three engineers, one of whom I mentored from intern; set the team's research agenda, architecture direction and product roadmap; taught RL to two neighbouring planner teams.</li>
+</ul>
+<div class="role"><span class="t">Senior ML Engineer, RL Motion Planning</span><span class="when">Nov 2024 - Jan 2026</span></div>
+<ul>
+<li>As de facto lead, built RL training for the robot's planner from zero: distributed PPO trained tabula rasa with no human driving labels, and led development of a custom GPU simulator. The RL policy beat the imitation-learning baseline 1.4x on speed and 5x on distance between incidents, and drives every robot in the fleet.</li>
+<li>Trained the first fast policy: +20% average speed in its first city rollout. Its setup lifted top speed from 2.2 to 3.0 m/s and became the base of the release that met the team's 5 km/h goal.</li>
+<li>Scaled simulation to 3 billion steps, about 9 years of one robot's driving, every 24 hours on 8 A100 GPUs, after making the simulator 3x faster with 8x less GPU memory.</li>
+<li>Made reward conditioning a run-time prompt: one trained policy covers many driving styles with no fine-tuning.</li>
+</ul>
+<h2>Before robotics</h2>
+<div class="line"><span class="t"><b>Delivery Hero</b>, Berlin. Data Scientist: action-sequence transformer and RL for restaurant ranking, +10% re-order rate.</span><span class="when">2023 - 2024</span></div>
+<div class="line"><span class="t"><b>Avito</b>, Moscow. Senior Data Scientist: eCPI-based auction ranking of listings, +60% CPL revenue.</span><span class="when">2022 - 2023</span></div>
+<div class="line"><span class="t"><b>Cian, Rabota.ru, PapaJobs</b>, Moscow. Product analytics: uplift model, +10-17% revenue.</span><span class="when">2017 - 2022</span></div>
+<h2>Research, talks and code</h2>
+<div class="line"><span class="t"><b><a href="https://github.com/Maharishiva/tinycraft-jepa/blob/main/paper/tinycraft-jepa.pdf">JEPA world models on Craftax pixels</a>.</b> Paper submitted to ICLR 2027, under review: where JEPA world models fail for RL in stochastic worlds; code at <a href="https://github.com/Maharishiva/tinycraft-jepa">tinycraft-jepa</a>.</span></div>
+<div class="line"><span class="t"><b><a href="https://github.com/Maharishiva/tinywmcraft">tinywmcraft</a>.</b> Pixel world model for Craftax in 10 minutes on one A100; open speedrun benchmark.</span></div>
+<div class="line"><span class="t"><b><a href="https://github.com/Maharishiva/nanodisco">nanodisco</a>.</b> Minimal DiscoRL in JAX: a meta-learned RL update rule that beats tuned PPO on unseen ARC games.</span></div>
+<div class="line"><span class="t"><b><a href="https://drive.google.com/file/d/1TaSMMmE-LLA_uAliQ-oo23YGFtDpsM_z/view?usp=sharing">Data Fest, Belgrade</a>.</b> Talk on RL for real-world robot motion planning, 200+ attendees.</span></div>
+<div class="line"><span class="t"><a href="https://huggingface.co/datasets/LeRobot-worldwide-hackathon/submissions/blob/main/327-flowrl.mp4">LeRobot hackathon demo</a>. Trained a vision-language-action policy to play tic-tac-toe on SO-ARM100.</span></div>
+<h2>Education and tools</h2>
+<div class="line"><span class="t"><b>Financial University</b>, Moscow. BSc, Mathematics and Computer Science.</span><span class="when">2016 - 2020</span></div>
+<div class="line"><span class="t">Python, JAX, PyTorch, custom GPU kernels (Triton, Pallas), diffusion and flow matching, RL, meta-RL, world models, multi-node GPU training, ONNX and TensorRT on Jetson Orin, C++, ROS 2. English, Russian.</span></div>
+</body>
+</html>
